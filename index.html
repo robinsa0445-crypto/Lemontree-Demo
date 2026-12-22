@@ -1,51 +1,26 @@
-<!-- 40% Offer Overlay (Demo Simulation) -->
-  <div class="offer-overlay" id="offerOverlay">
-    <div class="offer-card">
-      <div class="offer-badge">SECURITY DEMO SIMULATION</div>
-      <h2>Special 40% Off Today</h2>
-      <p>Connect directly on WhatsApp or call now to confirm your booking offer and priority check-in.</p>
-      <div class="offer-actions">
-        <a class="btn btn-wa" id="popupWaLink" href="https://wa.me/917798592481" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn btn-call" href="tel:+917798592481">Call Now</a>
-      </div>
-      <button class="close-link" id="closeOffer" type="button">Close</button>
+<button class="close-link" id="closeOffer" type="button">Close</button>
     </div>
   </div>
-
   <div class="fallback" id="fallbackMsg">
     <div>
       <h2>Add a website URL to preview</h2>
-      <p style="margin-top: 8px; color: #94a3b8;">
-        Example: <code>?site=https://www.lemontreehotels.com/</code>
-      </p>
+      <p style="margin-top:8px;color:#94a3b8;">Example: <code>?site=https://www.lemontreehotels.com/</code></p>
     </div>
   </div>
-
   <script>
     const params = new URLSearchParams(window.location.search);
     const siteParam = params.get("site");
     const frame = document.getElementById("previewFrame");
     const fallback = document.getElementById("fallbackMsg");
     const offerOverlay = document.getElementById("offerOverlay");
-    const closeOffer = document.getElementById("closeOffer");
-
     function getValidUrl(value) {
       if (!value) return null;
-      try {
-        const parsed = new URL(value);
-        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
-          return parsed.href;
-        }
-      } catch {}
-      return null;
+      try { const p = new URL(value); return (p.protocol === "https:" || p.protocol === "http:") ? p.href : null; } catch { return null; }
     }
-
     const targetUrl = getValidUrl(siteParam);
-
     if (targetUrl) {
       frame.src = targetUrl;
       offerOverlay.style.display = "flex";
-
       const msg = encodeURIComponent("Hi, I viewed the Special 40% Off demo preview for " + targetUrl);
       document.getElementById("rcsLink").href = "sms:+917798592481?body=" + msg;
       document.getElementById("waLink").href = "https://wa.me/917798592481?text=" + msg;
@@ -54,10 +29,7 @@
       frame.style.display = "none";
       fallback.style.display = "flex";
     }
-
-    closeOffer.addEventListener("click", () => {
-      offerOverlay.style.display = "none";
-    });
+    document.getElementById("closeOffer").addEventListener("click", () => { offerOverlay.style.display = "none"; });
   </script>
 </body>
 </html>
